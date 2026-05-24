@@ -1,0 +1,8 @@
+.env
+*.env.local
+n8n_data/
+postgres_data/
+redis_data/
+__pycache__/
+*.pyc
+.DS_Store
