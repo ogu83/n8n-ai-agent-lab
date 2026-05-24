@@ -1,0 +1,15 @@
+{
+  "name": "generalist_agent",
+  "nodes": [
+    {"id":"Slack Trigger","name":"Slack Trigger","type":"n8n-nodes-base.slackTrigger","typeVersion":1,"position":[-560,140],"parameters":{"event":"message.channels"},"credentials":{"slackApi":{"id":"replace-me","name":"Slack Bot"}}},
+    {"id":"Generalist Agent","name":"Generalist Agent","type":"@n8n/n8n-nodes-langchain.agent","typeVersion":1,"position":[-280,140],"parameters":{"promptType":"define","text":"={{ $json.event.text }}","options":{"systemMessage":"Handle general tasks. Delegate product-heavy questions to product_specialist."}}},
+    {"id":"Tool - product_specialist","name":"Tool - product_specialist","type":"@n8n/n8n-nodes-langchain.toolWorkflow","typeVersion":1,"position":[-280,-20],"parameters":{"name":"product_specialist","description":"Delegate to specialist for product catalog questions.","workflowId":"product_specialist_agent"}},
+    {"id":"Reply","name":"Reply","type":"n8n-nodes-base.slack","typeVersion":2,"position":[0,140],"parameters":{"resource":"message","operation":"post","channel":"={{ $('Slack Trigger').item.json.event.channel }}","text":"={{ $json.output || $json.text }}"},"credentials":{"slackApi":{"id":"replace-me","name":"Slack Bot"}}}
+  ],
+  "connections": {
+    "Slack Trigger": {"main": [[{"node":"Generalist Agent","type":"main","index":0}]]},
+    "Generalist Agent": {"main": [[{"node":"Reply","type":"main","index":0}]]},
+    "Tool - product_specialist": {"ai_tool": [[{"node":"Generalist Agent","type":"ai_tool","index":0}]]}
+  },
+  "active": false
+}

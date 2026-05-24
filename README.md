@@ -8,14 +8,14 @@ Companion repository for the **n8n AI Agent Engineering** YouTube series by [Bey
 
 ## Series Overview
 
-| Branch | Episode | What You Build |
+| Path on `main` | Episode | What You Build |
 |---|---|---|
-| [ep1-concepts](../../tree/ep1-concepts) | [n8n 2.0 for Engineers](https://www.youtube.com/@BeyondTheDeveloper) | Architecture diagrams, Python vs n8n comparison table, node taxonomy reference |
-| [ep2-persistent-agent](../../tree/ep2-persistent-agent) | Persistent Memory Agent | Slack bot + Redis Chat Memory + 3 Workflow Tool Nodes + HITL email gate |
-| [ep3-rag-pipeline](../../tree/ep3-rag-pipeline) | RAG Pipeline in n8n | Qdrant vector search as agent tool — bridges directly to [qdrant-hybrid-search-lab](https://github.com/ogu83/qdrant-hybrid-search-lab) |
-| [ep4-production](../../tree/ep4-production) | Production n8n | Self-hosted Docker stack (n8n + Postgres + Redis + Caddy), multi-agent router, governance checklist |
+| [ep1-concepts](./ep1-concepts) | [n8n 2.0 for Engineers](https://www.youtube.com/@BeyondTheDeveloper) | Architecture diagrams, Python vs n8n comparison table, node taxonomy reference |
+| [ep2-persistent-agent](./ep2-persistent-agent) | Persistent Memory Agent | Slack bot + Redis Chat Memory + 3 Workflow Tool Nodes + HITL email gate |
+| [ep3-rag-pipeline](./ep3-rag-pipeline) | RAG Pipeline in n8n | Qdrant vector search as agent tool — bridges directly to [qdrant-hybrid-search-lab](https://github.com/ogu83/qdrant-hybrid-search-lab) |
+| [ep4-production](./ep4-production) | Production n8n | Self-hosted Docker stack (n8n + Postgres + Redis + Caddy), multi-agent router, governance checklist |
 
-Each branch contains importable `.json` workflow exports alongside companion infrastructure config.
+Each episode directory contains importable `.json` workflow exports alongside companion infrastructure config.
 
 ---
 

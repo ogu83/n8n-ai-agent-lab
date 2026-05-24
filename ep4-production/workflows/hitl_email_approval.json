@@ -1,0 +1,20 @@
+{
+  "name": "hitl_email_approval",
+  "nodes": [
+    {"id":"Start","name":"Start","type":"n8n-nodes-base.executeWorkflowTrigger","typeVersion":1,"position":[-640,160],"parameters":{}},
+    {"id":"Create Draft","name":"Create Draft","type":"n8n-nodes-base.gmail","typeVersion":2.1,"position":[-420,160],"parameters":{"resource":"draft","operation":"create","toList":"={{ $json.to }}","subject":"={{ $json.subject }}","message":"={{ $json.body }}"},"credentials":{"gmailOAuth2":{"id":"replace-me","name":"Gmail"}}},
+    {"id":"Notify Approvals Channel","name":"Notify Approvals Channel","type":"n8n-nodes-base.slack","typeVersion":2,"position":[-200,160],"parameters":{"resource":"message","operation":"post","channel":"={{ $env.SLACK_APPROVAL_CHANNEL }}","text":"Email draft created. Approve via wait-resume webhook."},"credentials":{"slackApi":{"id":"replace-me","name":"Slack Bot"}}},
+    {"id":"Wait For Decision","name":"Wait For Decision","type":"n8n-nodes-base.wait","typeVersion":1.1,"position":[20,160],"parameters":{"resume":"webhook"}},
+    {"id":"Approved?","name":"Approved?","type":"n8n-nodes-base.if","typeVersion":2.2,"position":[240,160],"parameters":{"conditions":{"boolean":[{"value1":"={{ $json.approved }}","operation":"isTrue"}]}}},
+    {"id":"Send","name":"Send","type":"n8n-nodes-base.gmail","typeVersion":2.1,"position":[460,100],"parameters":{"resource":"message","operation":"send","toList":"={{ $('Start').item.json.to }}","subject":"={{ $('Start').item.json.subject }}","message":"={{ $('Start').item.json.body }}"},"credentials":{"gmailOAuth2":{"id":"replace-me","name":"Gmail"}}},
+    {"id":"Mark Rejected","name":"Mark Rejected","type":"n8n-nodes-base.set","typeVersion":3.4,"position":[460,240],"parameters":{"keepOnlySet":true,"values":{"string":[{"name":"status","value":"rejected"}]}}}
+  ],
+  "connections": {
+    "Start": {"main": [[{"node":"Create Draft","type":"main","index":0}]]},
+    "Create Draft": {"main": [[{"node":"Notify Approvals Channel","type":"main","index":0}]]},
+    "Notify Approvals Channel": {"main": [[{"node":"Wait For Decision","type":"main","index":0}]]},
+    "Wait For Decision": {"main": [[{"node":"Approved?","type":"main","index":0}]]},
+    "Approved?": {"main": [[{"node":"Send","type":"main","index":0}], [{"node":"Mark Rejected","type":"main","index":0}]]}
+  },
+  "active": false
+}
